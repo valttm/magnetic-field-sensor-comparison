@@ -11,7 +11,7 @@ The analysis includes:
 * Baseline correction of smartphone magnetometer data
 * Nonlinear model fitting using a magnetic dipole field model
 * Estimation of magnetic moment with uncertainties
-* Evaluation of model fit using the coefficient of determination (R²)
+* Evaluation of model fit using the coefficient of determination (R²) and reduced chi-squared
 
 ## Data
 
@@ -64,7 +64,7 @@ python src/analysis.py
   B(x) = (μ₀ m) / (2π (a² + x²)^(3/2))
 
 * Nonlinear least-squares fitting using `scipy.optimize.curve_fit`
-* Uncertainty estimation from covariance matrices
+* Formal fit uncertainties from covariance matrices, using repeat-measurement SEM as the measurement uncertainty
 * Standard error of the mean used for measurement uncertainty
 * The dipole model was fitted to Hall probe data for distances x ≥ 0.015 m, excluding near-field measurements where the approximation breaks down
 
@@ -77,14 +77,18 @@ python src/analysis.py
 The fitted magnetic moments are:
 
 * **Hall probe:**  
-  m = (4.50 ± 0.01) × 10⁻¹ A m²  
+  m = (4.505 ± 0.010) × 10⁻¹ A m²  
   R² ≈ 0.95  
+  Reduced χ² ≈ 1,036  
 
 * **iPhone magnetometer:**  
-  m = (3.78 ± 0.01) × 10⁻¹ A m²  
+  m = (3.7776 ± 0.0013) × 10⁻¹ A m²  
   R² ≈ 0.98  
+  Reduced χ² ≈ 12,268  
 
-Both datasets show strong agreement with the dipole model, with high R² values indicating good fit quality.
+The model captures the overall decrease in magnetic field with distance. However, the large reduced chi-squared values show that the residuals are much larger than the repeat-measurement uncertainties, so the high R² values do not establish agreement within the error bars.
+
+The quoted magnetic moment uncertainties are formal fit errors based on SEM only. They do not include calibration, distance, baseline, or model uncertainty and should not be interpreted as total experimental uncertainties. These effects would need to be investigated before drawing quantitative conclusions about agreement between the sensors or with the model.
 
 <img width="1200" height="500" alt="Hall probe and smartphone magnetometer results" src="https://github.com/user-attachments/assets/f13ff99c-1005-423f-9364-4036ac98dd2f" />
 
