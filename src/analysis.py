@@ -74,12 +74,14 @@ def main():
     hall_ss_res = np.sum(hall_res**2)
     hall_ss_tot = np.sum((hall_b[mask_hall] - np.mean(hall_b[mask_hall]))**2)
     hall_r2 = 1 - hall_ss_res / hall_ss_tot
+    hall_chi2_reduced = np.sum((hall_res / hall_sem_b[mask_hall])**2) / (len(hall_res) - 1)
     
     phone_fit = dipole_model(phone_x, m_phone)
     phone_res = phone_mean_b - phone_fit
     phone_ss_res = np.sum(phone_res**2)
     phone_ss_tot = np.sum((phone_mean_b - np.mean(phone_mean_b))**2)
     phone_r2 = 1 - phone_ss_res / phone_ss_tot
+    phone_chi2_reduced = np.sum((phone_res / phone_sem_b)**2) / (len(phone_res) - 1)
     
     xfit_hall = np.linspace(np.min(hall_x[mask_hall]), np.max(hall_x[mask_hall]), 300)
     xfit_phone = np.linspace(np.min(phone_x), np.max(phone_x), 300)
@@ -136,11 +138,15 @@ def main():
     plt.savefig(figures_dir / "magnetic_field_analysis.png", dpi=300)
     plt.show()
     
-    print(f"Hall probe magnetic moment: {m_hall:.2e} ± {dm_hall:.1e} A m^2")
+    print(f"Hall probe magnetic moment: {m_hall:.4e} ± {dm_hall:.2e} A m^2")
     print(f"Hall probe R^2: {hall_r2:.4f}")
+    print(f"Hall probe reduced chi-squared: {hall_chi2_reduced:.1f}")
     
-    print(f"iPhone magnetic moment: {m_phone:.2e} ± {dm_phone:.1e} A m^2")
+    print(f"iPhone magnetic moment: {m_phone:.4e} ± {dm_phone:.2e} A m^2")
     print(f"iPhone R^2: {phone_r2:.4f}")
+    print(f"iPhone reduced chi-squared: {phone_chi2_reduced:.1f}")
+    print("Magnetic moment uncertainties are formal fit errors based on repeat-measurement SEM only.")
+    print("Reduced chi-squared assesses agreement relative to those errors; high R^2 alone does not establish a good fit.")
 
 if __name__ == "__main__":
     main()
